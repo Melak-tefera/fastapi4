@@ -24,7 +24,7 @@ class TaskUpdate(BaseModel):
         max_length=500
     )
 
-    completed: bool | None = None
+    complete: bool | None = None
 
 
 class TaskResponse(BaseModel):
