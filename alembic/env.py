@@ -1,6 +1,6 @@
 from logging.config import fileConfig
 import os
-from models import user_model
+from models import user_model,task_model
 from database import Base, DATABASE_URL
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
@@ -24,6 +24,8 @@ if config.config_file_name is not None:
 # target_metadata = mymodel.Base.metadata
 #target_metadata = None
 target_metadata = Base.metadata
+print("URL:", DATABASE_URL.split("@")[-1])
+print("TABLES:", list(target_metadata.tables.keys()))
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:

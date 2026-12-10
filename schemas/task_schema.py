@@ -32,6 +32,6 @@ class TaskResponse(BaseModel):
     id: int
     title: str
     description: str | None
-    completed: bool
+    complete: bool=False
 
     model_config = ConfigDict(from_attributes=True)
