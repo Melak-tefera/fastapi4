@@ -21,5 +21,5 @@ def login(data:OAuth2PasswordRequestForm=Depends(),db: Session=Depends(get_db)):
     
     return{
         "access_token":access_token,
-        "token_type":"bearen"
+        "token_type":"bearer"
     }
