@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from database import get_db
 from models.task_model import Task
@@ -28,6 +28,15 @@ def create_task(data:TaskCreate, db: Session=Depends(get_db), current_user:User=
 def get_tasks(db: Session=Depends(get_db), current_user: User=Depends(get_current_user)):
     
     tasks= db.query(Task).filter(Task.onwer_id==current_user.id).all()
+    return tasks
+
+
+@router.get("/page")
+def get_page_by_page(page: int = Query(1, ge=1),limit: int = Query(10, ge=1, le=100), db: Session=Depends(get_db), current_user:User=Depends(get_current_user)):
+    if page<1 or limit<1 or limit>100:
+        raise HTTPException(status_code=400, detail="invalid pagination")
+    offset= (page-1)*limit
+    tasks = db.query(Task).filter(Task.onwer_id == current_user.id).order_by(Task.id.desc()).offset(offset).limit(limit).all()
     return tasks
 
 
@@ -72,3 +81,5 @@ def delete_task(task_id: int,db: Session = Depends(get_db), current_user: User =
     return {
         "message:":"Task deleted successfully"
     }
+    
+
