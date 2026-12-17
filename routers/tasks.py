@@ -40,6 +40,26 @@ def get_page_by_page(page: int = Query(1, ge=1),limit: int = Query(10, ge=1, le=
     return tasks
 
 
+
+
+@router.get("/search", response_model=list[TaskResponse])
+def search_by_title(keyword:str="",page: int = Query(1, ge=1),limit: int = Query(10, ge=1, le=100), db: Session=Depends(get_db), current_user:User=Depends(get_current_user)):
+    if page<1 or limit<1 or limit>100:
+        raise HTTPException(status_code=400, detail="invalid pagination")
+    
+    offset= (page-1)*limit
+    
+    task_owner = db.query(Task).filter(Task.onwer_id == current_user.id)
+    
+    if keyword:
+        query=task_owner.filter(Task.title.ilike(f"%{keyword}%"))
+    
+    tasks = query.order_by(Task.id.desc()).offset(offset).limit(limit).all()
+    return tasks
+
+
+
+
 @router.get("/{task_id}",response_model=TaskResponse)
 def get_task_by_id( task_id:int,db:Session=Depends(get_db), current_user:User=Depends(get_current_user)):
     
