@@ -19,12 +19,12 @@ settings = Settings()
 def send_email(to_email:str, subject:str, body: str):
     message= EmailMessage() #Creates an email
     message["Subject"]= subject
-    message["From"]= Settings.MAIL_FROM
+    message["From"]= settings.MAIL_FROM
     message["To"]= to_email
     message.set_content(body) #Sets email body
-    with smtplib.SMTP(Settings.MAIL_HOST, Settings.MAIL_PORT) as server: # the SMTP Connects to email server
+    with smtplib.SMTP(Settings.MAIL_HOST, settings.MAIL_PORT) as server: # the SMTP Connects to email server
         server.starttls() #Secures the SMTP connection
-        server.login(user=Settings.MAIL_USERNAME, password=Settings.MAIL_PASSWORD)#Authenticates the sender
+        server.login(user=settings.MAIL_USERNAME, password=settings.MAIL_PASSWORD)#Authenticates the sender
         server.send_message(message)# send the email
         
         
